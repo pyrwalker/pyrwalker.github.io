@@ -1,0 +1,152 @@
+.page-template-container.kl-host {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.kl-letter {
+  container: letter / inline-size;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #0d1b2b;
+  border-radius: 20px;
+  color: #e4e7e8;
+  text-align: left;
+  --kl-gold: #f7d39b;
+  --kl-song: "Noto Serif SC", "Songti SC", "Source Han Serif SC", STSong, SimSun, serif;
+}
+.kl-letter .kl-art, .kl-letter .kl-shade {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.kl-letter .kl-art {
+  left: 23%;
+  background: url("/about/images/west-lake.webp") right center / cover no-repeat;
+  mask-image: linear-gradient(90deg,transparent,#0003 18%,#000 54%);
+}
+.kl-letter .kl-shade {
+  box-shadow: inset 0 0 0 1px #c5d9f524;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#0d1b2b 8%,#0d1b2bea 31%,#0d1b2ba8 43%,transparent 65%);
+}
+.kl-letter .kl-ink {
+  box-sizing: border-box;
+  padding: clamp(38px,5.6cqw,76px) 0 clamp(38px,5.1cqw,70px) 6.2cqw;
+  width: 56%;
+  font: 400 clamp(16px,1.51cqw,19px)/1.98 var(--kl-song);
+  letter-spacing: .045em;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.kl-letter .kl-origin {
+  color: var(--kl-gold);
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font: 500 13px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: .24em;
+}
+.kl-letter .kl-origin::after {
+  content: "";
+  width: 54px;
+  height: 1px;
+  background: #eec99188;
+}
+.kl-letter .kl-greeting {
+  margin: 23px 0 28px;
+  color: #fff7e7;
+  font: 650 clamp(27px,3.37cqw,44px)/1.5 var(--kl-song);
+  letter-spacing: .028em;
+  text-wrap: balance;
+}
+.kl-letter .kl-ink p {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0 0 .85em;
+  text-align: left;
+  text-wrap: pretty;
+}
+.kl-letter .kl-ink p:last-of-type {
+  margin-bottom: 0;
+  color: #f9e4c2;
+}
+.kl-letter .kl-ink strong { color: var(--kl-gold); font-weight: 650; }
+.kl-letter .kl-sign {
+  margin: 34px 0 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #ffdfac;
+}
+.kl-letter .kl-name {
+  font: 400 42px/1.1 "Freestyle Script", "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  letter-spacing: .01em;
+  transform: rotate(-5deg);
+}
+.kl-letter .kl-seal {
+  display: block;
+  width: 1.06em;
+  padding: .11em .09em;
+  line-height: 1.07;
+  text-align: center;
+  border-radius: 4px 3px 5px 2px;
+  color: #ffead9;
+  background: #b6533e;
+  outline: 1px solid #c95f4c;
+  outline-offset: 2px;
+  font: 16px/1.02 "STKaiti", "KaiTi", serif;
+  letter-spacing: normal;
+  transform: rotate(4deg);
+}
+@container letter (min-width: 861px) {
+  .kl-letter .kl-ink { min-height: 49cqw; }
+}
+@container letter (max-width: 1020px) {
+  .kl-letter .kl-ink { width: 61%; padding-left: 5cqw; }
+}
+@container letter (max-width: 860px) {
+  .kl-letter .kl-art {
+    inset: 0 0 auto;
+    height: clamp(210px,63cqw,392px);
+    background-position: 75% 49%;
+    mask-image: linear-gradient(#000 65%,transparent 100%);
+  }
+  .kl-letter .kl-shade { background: none; }
+  .kl-letter .kl-ink {
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(186px,53cqw,340px) 6.3cqw 38px;
+    max-width: 650px;
+    font-size: clamp(16px,2.65cqw,18px);
+    line-height: 1.88;
+  }
+  .kl-letter .kl-greeting {
+    font-size: clamp(19px,6.63cqw,34px);
+    margin: 16px 0 22px;
+  }
+  .kl-letter .kl-origin { font-size: 12px; }
+  .kl-letter .kl-sign { margin-top: 26px; }
+}
+@container letter (max-width: 540px) {
+  .kl-letter .kl-ink p { text-wrap: balance; }
+  .kl-letter .kl-wide-break { display: none; }
+  .kl-letter .kl-unit { white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .page-template-container.kl-host { margin-top: 18px; }
+  .page-container:has(.kl-host) { overflow-x: clip; }
+  .page-container:has(.kl-host) .right-side-tools-container {
+    position: absolute;
+    bottom: 132px;
+    right: 5%;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .kl-letter .kl-ink { animation: kl-arrival .65s ease-out; }
+  @keyframes kl-arrival { from { opacity: 0; transform: translateY(6px) } }
+}

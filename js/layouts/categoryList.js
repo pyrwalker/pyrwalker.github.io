@@ -1,1 +1,77 @@
-const toggleStyle=(t,e,o,l)=>{t.style[e]=t.style[e]===o?l:o},setupCategoryList=()=>{const l=Array.from(document.querySelectorAll(".all-category-list-item")).filter(t=>t.parentElement.classList.contains("all-category-list"));l.forEach(o=>{const t=o.querySelectorAll(".all-category-list-child");t.forEach(t=>{t.style.maxHeight="0px",t.style.marginTop="0px"}),o.addEventListener("click",()=>{const e=o.offsetTop;t.forEach(t=>{toggleStyle(t,"maxHeight","0px","1000px"),toggleStyle(t,"marginTop","0px","15px")}),l.forEach(t=>{t.offsetTop===e&&t!==o&&t.querySelectorAll(".all-category-list-child").forEach(t=>{toggleStyle(t,"maxHeight","0px","1000px"),toggleStyle(t,"marginTop","0px","15px")})})})})};try{swup.hooks.on("page:view",setupCategoryList)}catch(t){console.error(t)}document.addEventListener("DOMContentLoaded",setupCategoryList);
+let didInit = false;
+
+const toggleStyle = (element, style, firstValue, secondValue) => {
+  element.style[style] =
+    element.style[style] === firstValue ? secondValue : firstValue;
+};
+
+const getParentElements = () =>
+  Array.from(document.querySelectorAll(".all-category-list-item")).filter(
+    (item) => item.parentElement?.classList.contains("all-category-list"),
+  );
+
+const resetChildStyles = () => {
+  const parentElements = getParentElements();
+  parentElements.forEach((parentElement) => {
+    const childElements = parentElement.querySelectorAll(
+      ".all-category-list-child",
+    );
+    childElements.forEach((childElement) => {
+      childElement.style.maxHeight = "0px";
+      childElement.style.marginTop = "0px";
+    });
+  });
+};
+
+const handleCategoryClick = (event) => {
+  const parentElement = event.target.closest(".all-category-list-item");
+  if (!parentElement) {
+    return;
+  }
+
+  if (!parentElement.parentElement?.classList.contains("all-category-list")) {
+    return;
+  }
+
+  const childElements = parentElement.querySelectorAll(
+    ".all-category-list-child",
+  );
+
+  childElements.forEach((childElement) => {
+    toggleStyle(childElement, "maxHeight", "0px", "1000px");
+    toggleStyle(childElement, "marginTop", "0px", "15px");
+  });
+
+  const parentElements = getParentElements();
+  const clickedElementTopOffset = parentElement.offsetTop;
+
+  parentElements.forEach((siblingElement) => {
+    if (
+      siblingElement.offsetTop === clickedElementTopOffset &&
+      siblingElement !== parentElement
+    ) {
+      const siblingChildElements = siblingElement.querySelectorAll(
+        ".all-category-list-child",
+      );
+      siblingChildElements.forEach((siblingChildElement) => {
+        toggleStyle(siblingChildElement, "maxHeight", "0px", "1000px");
+        toggleStyle(siblingChildElement, "marginTop", "0px", "15px");
+      });
+    }
+  });
+};
+
+export default function initCategoryList({ signal } = {}) {
+  resetChildStyles();
+
+  if (didInit) {
+    return;
+  }
+
+  didInit = true;
+  if (signal) {
+    document.addEventListener("click", handleCategoryClick, { signal });
+  } else {
+    document.addEventListener("click", handleCategoryClick);
+  }
+}

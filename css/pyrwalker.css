@@ -1,0 +1,26 @@
+@import url("/css/letter.css");
+/* 旧文由 MathJax 导出的 SVG 沿用原始 ex 尺寸和基线。 */
+.legacy-math { display:inline; color:inherit; }
+.legacy-math > svg { display:inline; max-width:100%; height:auto; overflow:visible; }
+.legacy-math.formula-block { display:block; margin:1em 0; text-align:center; overflow-x:auto; padding:.25em 0; }
+.legacy-math.formula-block > svg { max-width:none; }
+
+/* Match the restored home page over the dark wallpaper. */
+html:not(.dark) .navbar-container:has(.has-home-banner) {
+  background: rgba(249,248,246,.89);
+}
+html.dark .navbar-container:has(.has-home-banner) {
+  background: rgba(28,33,44,.88);
+}
+html.dark .logo-image img, html.dark .avatar img { background: #eee; border-radius: 50%; }
+body #swup .home-banner-container .content .description {
+  text-shadow: 0 1px 7px rgba(0,0,0,.45);
+}
+@media (max-width: 600px) {
+  body #swup .home-banner-container .content .description { font-size: min(9vw, 2.45rem); }
+  body #swup .home-banner-container .content .description p { margin-top: .65rem; line-height: 1.4; }
+  body #swup .home-banner-container .content .description p :is(i, span) {
+    font-size: min(4.35vw, 1.3rem);
+  }
+}
+

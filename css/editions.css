@@ -92,3 +92,12 @@ html.dark :is(.pw-year,.pw-atlas,.pw-week) .pw-cover {filter:brightness(.84)}
   .pw-summary {padding-bottom:.95rem}
 }
 
+/* Extra room for the two longer diary titles, on the cover and in the feed. */
+.pw-week .pw-cover:has([style*="week-202"]) .pw-visual {width:57%;right:-1%}
+.pw-week .pw-cover:has([style*="week-2025"]) .pw-heading {font-size:3.24cqw}
+.pw-week .pw-cover:has([style*="week-202"])::before {background:linear-gradient(90deg,var(--paper) 46%,transparent 60%)}
+@container (max-width:620px) {
+  .pw-week .pw-cover:has([style*="week-202"]) .pw-visual {width:63%;right:-10%}
+  .pw-week .pw-cover:has([style*="week-202"]) .pw-heading {font-size:5.35cqw;max-width:53%;text-wrap:balance;line-height:1.4}
+  .pw-week .pw-cover:has([style*="week-202"])::before {background:linear-gradient(90deg,var(--paper) 53%,transparent 67%)}
+}

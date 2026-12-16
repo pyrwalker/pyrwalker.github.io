@@ -10,7 +10,43 @@
   <rights>All rights reserved 2026, 叶可乐</rights>
   <subtitle>我深怕自己本非美玉，故而不敢加以刻苦琢磨</subtitle>
   <title>pyrwalker'blog</title>
-  <updated>2024-10-21T14:52:30.906Z</updated>
+  <updated>2025-01-01T16:00:00.000Z</updated>
+  <entry>
+    <author>
+      <name>叶可乐</name>
+    </author>
+    <category term="工作日志" scheme="https://pyrwalker.github.io/categories/%E5%B7%A5%E4%BD%9C%E6%97%A5%E5%BF%97/"/>
+    <content>
+      <![CDATA[<h3 id="12-月-9-日"><a href="#12-月-9-日" class="headerlink" title="12 月 9 日"></a>12 月 9 日</h3><p>中午从家里赶回来，到实验室琢磨了一下理想 ADC 的两个延迟参数该怎么设。</p><p>下午去健身房练肩。</p><p>晚上七点半跟师兄汇报，被师兄点名批评（悲）。</p><p>九点家教。接着跑 FFT 仿真，回寝室把数据导到 MATLAB 里验证了一下。</p><h3 id="12-月-10-日"><a href="#12-月-10-日" class="headerlink" title="12 月 10 日"></a>12 月 10 日</h3><p>早上睡觉。</p><p>午饭在 YST 二楼吃了新款，铁板肥牛面，三星半。</p><p>吃完午饭去健身房练背，练完两点回实验室看论文。效率有点低啊。</p><p>晚上接着看论文，做完了理想 SAR 的 FFT。</p><h3 id="12-月-11-日"><a href="#12-月-11-日" class="headerlink" title="12 月 11 日"></a>12 月 11 日</h3><p>早上睡觉。</p><p>午饭吉祥馄饨。</p><p>下午想了一下怎么优化。一共两个触发器，我优化了输出的那个（×）。应该优化的是产生 <code>clk123456</code> 的那条链。</p><p>晚上把这部分替换完了，又出了新问题。新的主控逻辑跟 <code>clk_cmp</code> 不匹配。看了师兄的做法，需要产生一个新的时钟。这个时钟的产生方法很巧妙，想不到。</p><p>开完党支部党员转正大会，回实验室接着干。把 <code>clk_cmp</code> 这部分复现出来了，没用到 <code>cmp_rst</code>。说是跟动态比较器有关，也不是很清楚。能跑，但是现在电容是在 <code>clk_cmp</code> 为 0 的时候动，有点奇怪。</p><p>今晚再跑 FFT。第一次跑完发现，MATLAB 里改成 512 个点了，电路图里 Vin 的频率没改，白干。</p><p>明天把电容改成 12 pF，改 DAC 逻辑。</p><h3 id="12-月-26-日"><a href="#12-月-26-日" class="headerlink" title="12 月 26 日"></a>12 月 26 日</h3><p>今天搞懂了 NS-SAR 和 DAM 这两个架构的区别，非常有收获。</p><h3 id="近期任务"><a href="#近期任务" class="headerlink" title="近期任务"></a>近期任务</h3><p><strong>毕设答辩 PPT</strong></p><ol><li>画一下研究背景里的图（ADC Survey），改一下公式。</li><li>技术路线里补充文字，每项技术分开讲。DA 和 FIA 还不太理解。</li><li>Digital Slope 的颜色不对，系统框图的颜色也不对。</li><li>两阶动态比较器的图不对。</li></ol><p><strong>元旦后的汇报 PPT</strong></p><p>三合一。改一下文献引用格式和图片。</p><p>还有国际税收作业。</p><h3 id="1-月-2-日"><a href="#1-月-2-日" class="headerlink" title="1 月 2 日"></a>1 月 2 日</h3><p>今天实验室内部开了毕设交流会，有这么几点收获。</p><ol><li>基础知识学得不够细，看书也不够仔细。最近都没怎么学基础内容，之后每天要看一些。</li><li>要精读一些论文。</li><li>最近工作都没记录，也没有定期汇报，比较怠慢。</li><li>进度上可以再抓紧一点，说不定能把后仿也做了。要尽可能尽快汲取营养，趁现在还是新手保护期。</li></ol><h3 id="还有几个问题"><a href="#还有几个问题" class="headerlink" title="还有几个问题"></a>还有几个问题</h3><ul><li>FFT 的归一化问题，不能漏头。</li><li>PPT 上的颜色，蓝色表示优势，红色表示劣势。</li><li>双向移位预置位的系统级仿真里，切换次数没有变少。</li></ul><p>MATLAB 里，两个数组同或用 <code>==</code>，异或用 <code>~=</code>。</p>]]>
+    </content>
+    <id>https://pyrwalker.github.io/2025/01/e7c959722e62.html</id>
+    <link href="https://pyrwalker.github.io/2025/01/e7c959722e62.html"/>
+    <published>2025-01-01T16:00:00.000Z</published>
+    <summary>
+      <![CDATA[<h3 id="12-月-9-日"><a href="#12-月-9-日" class="headerlink" title="12 月 9 日"></a>12 月 9 日</h3><p>中午从家里赶回来，到实验室琢磨了一下理想 ADC 的两个延迟参数该怎么设。</p>
+<p>下]]>
+    </summary>
+    <title>周记：趁现在还是新手保护期</title>
+    <updated>2025-01-01T16:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>叶可乐</name>
+    </author>
+    <category term="工作日志" scheme="https://pyrwalker.github.io/categories/%E5%B7%A5%E4%BD%9C%E6%97%A5%E5%BF%97/"/>
+    <content>
+      <![CDATA[<h3 id="10-月-21-日"><a href="#10-月-21-日" class="headerlink" title="10 月 21 日"></a>10 月 21 日</h3><p>昨天熬夜了，下午才到实验室</p><p>晚上在忙党支部的学风建设和飞跃手册，没学进去多少。这周有很多琐事，感觉会异常忙碌。</p><p>看了印度理工学院的公开课《VLSI Data Conversion Circuits》第一讲。</p><p>打开视频就是一股浓重的咖喱味道</p><h3 id="10-月-22-日"><a href="#10-月-22-日" class="headerlink" title="10 月 22 日"></a>10 月 22 日</h3><p>准备党支部的飞跃手册和学风建设相关的事情。</p><h3 id="10-月-23-日"><a href="#10-月-23-日" class="headerlink" title="10 月 23 日"></a>10 月 23 日</h3><p>年级大会。</p><p>看了《VLSI Data Conversion Circuits》第二讲。</p><h3 id="10-月-25-日"><a href="#10-月-25-日" class="headerlink" title="10 月 25 日"></a>10 月 25 日</h3><p>拍毕业照，写完了《传感器》的两篇读书报告。</p><p>看了《VLSI Data Conversion Circuits》第三讲。</p><h3 id="10-月-26-日-10-月-28-日"><a href="#10-月-26-日-10-月-28-日" class="headerlink" title="10 月 26 日 - 10 月 28 日"></a>10 月 26 日 - 10 月 28 日</h3><p>准备水测-去紫金港水测-拔智齿</p><h3 id="10-月-31-日"><a href="#10-月-31-日" class="headerlink" title="10 月 31 日"></a>10 月 31 日</h3><p>接着吃咖喱，呸，看公开课。</p><ul><li>第 4 讲，采样电路中开关电阻带来的非理想因素。</li><li>第 5 讲，热噪声。</li></ul><h3 id="11-月-1-日"><a href="#11-月-1-日" class="headerlink" title="11 月 1 日"></a>11 月 1 日</h3><p>这周剩下的三天要多干点活，至少要把量化噪声、DSM 给搞懂。</p><ul><li>第 15 讲，复习了 DNL 和 INL 的概念，弄清了 INL 的定义。</li><li>第 16 讲，学习了量化噪声及其基本假设，复习了 SQNR 和 ENOB。</li><li>第 17 讲，分析理想量化器的 FFT 频谱，学习无杂散动态范围，以及如何通过过采样提高量化器的分辨率。</li></ul><h3 id="11-月-2-日"><a href="#11-月-2-日" class="headerlink" title="11 月 2 日"></a>11 月 2 日</h3><p>第 18 讲，过采样技术和噪声整形。</p><h3 id="11-月-3-日"><a href="#11-月-3-日" class="headerlink" title="11 月 3 日"></a>11 月 3 日</h3><p>第 19 讲，Delta-Sigma 调制的基本方式。</p>]]>
+    </content>
+    <id>https://pyrwalker.github.io/2024/11/b6fe209dd5fc.html</id>
+    <link href="https://pyrwalker.github.io/2024/11/b6fe209dd5fc.html"/>
+    <published>2024-11-02T16:00:00.000Z</published>
+    <summary>
+      <![CDATA[<h3 id="10-月-21-日"><a href="#10-月-21-日" class="headerlink" title="10 月 21 日"></a>10 月 21 日</h3><p>昨天熬夜了，下午才到实验室</p>
+<p>晚上在忙党支部的学风建设和飞跃手册，没学进]]>
+    </summary>
+    <title>周记：大战咖喱味英语</title>
+    <updated>2024-11-02T16:00:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>叶可乐</name>

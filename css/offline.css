@@ -1,0 +1,4 @@
+.preloader,.comment-container,.comments-container,.go-comment,[id^="busuanzi_"],.post-meta .comment,.fa-eye,.fa-comment,.fa-comments,.post-meta-info .comment{display:none!important}
+html,body{opacity:1!important} .markdown-body mjx-container[display="true"]{overflow-x:auto;max-width:100%}
+.offline-home.light-mode .navbar-container{background:rgba(249,248,246,.89)!important}
+.recovered-index{padding:26px 12px;display:flex;flex-wrap:wrap;gap:12px}.recovered-index a{padding:10px 16px;border-radius:14px;background:var(--third-background-color,#ededed)}

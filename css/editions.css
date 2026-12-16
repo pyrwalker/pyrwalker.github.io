@@ -1,0 +1,94 @@
+/* Typography follows the width of the individual home card or post column. */
+.pw-edition {
+  --paper:#19232e; --type:#fff9ea; --mark:#ffbc85;
+  container-type:inline-size; width:100%; position:relative;
+  border-radius:18px 18px 0 0; overflow:hidden;
+}
+.pw-week { --paper:#dce6ec; --type:#203b52; --mark:#40617c }
+.pw-year { --paper:#f3d4b2; --type:#503525; --mark:#87482c }
+.pw-sunset { --paper:#45252b; --type:#ffefd0; --mark:#ffbb87 }
+.pw-signal { --paper:#0d3037; --mark:#94ded2 }
+.pw-fermi { --paper:#10263d; --mark:#96d7e6 }
+.pw-atlas { --paper:#f4e2c0; --type:#583620; --mark:#944423 }
+.pw-quest { --paper:#261f45; --mark:#ffc5a1 }
+.pw-build { --paper:#203751; --mark:#9ce9dc }
+.pw-beacon { --paper:#172442; --mark:#f3c895 }
+.pw-edition .pw-cover, .pw-edition .pw-cover:hover {
+  display:flex; position:relative; isolation:isolate; flex-flow:column;
+  justify-content:space-between; align-items:flex-start; box-sizing:border-box;
+  width:100%; aspect-ratio:4.15; padding:3.55cqw 4.8cqw;
+  background:var(--paper); color:var(--type); text-decoration:none;
+}
+.pw-edition .pw-cover:focus-visible { outline:3px solid var(--mark); outline-offset:-5px; }
+.pw-visual { position:absolute; inset:0 0 0 auto; width:62%; z-index:-2;
+  background-position:right center; background-size:100% auto; background-repeat:no-repeat; pointer-events:none; }
+.pw-cover::before { content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,var(--paper) 38%,transparent 56%); pointer-events:none; }
+:is(.pw-year,.pw-sunset,.pw-desk) .pw-visual { width:73%;background-size:cover;background-position:50% 48%; }
+.pw-year .pw-visual {background-position:50% 55%}
+.pw-sunset .pw-visual {background-position:50% 33%}
+:is(.pw-year,.pw-sunset,.pw-desk) .pw-cover::before {background:linear-gradient(90deg,var(--paper) 27%,transparent 70%)}
+.pw-cover .pw-heading {
+  margin:0; padding:0; color:inherit; letter-spacing:.055em;
+  font:600 4.42cqw/1.24 "Noto Serif SC","Songti SC","STSong","SimSun",serif;
+}
+.pw-heading em {font:normal 1.18em Georgia,serif;letter-spacing:.015em;margin-right:.22em}
+.pw-long .pw-heading {font-size:3.55cqw;line-height:1.34;letter-spacing:.035em}
+.pw-heading span {display:block;white-space:nowrap;color:var(--type)}
+.pw-week .pw-heading {font-size:3.8cqw;letter-spacing:.025em}
+.pw-quest .pw-heading {font-size:3.42cqw}
+.pw-quest .pw-heading span:first-child {font:500 1.14em/1.25 Georgia,serif;letter-spacing:.015em}
+.pw-cover .pw-kicker {display:flex;align-items:center;gap:1.3cqw;color:var(--mark);
+  font:500 clamp(11px,1.48cqw,15px)/1.3 "Geist Variable","Microsoft YaHei",sans-serif;letter-spacing:.15em}
+.pw-kicker i {color:var(--mark);width:3cqw;height:1px;background:currentColor;opacity:.8}
+.pw-cover time {font:550 clamp(11px,1.4cqw,14px)/1.25 "Geist Variable",Consolas,monospace;letter-spacing:.12em;opacity:.82}
+.pw-summary .home-article-meta-info > span:first-child,.pw-summary .home-article-content:empty {display:none}
+.pw-summary .home-article-content {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pw-edition.pw-article+.article-header {margin-top:1.35rem}
+html.dark :is(.pw-year,.pw-atlas,.pw-week) .pw-cover {filter:brightness(.84)}
+@container (max-width:620px){
+  .pw-edition .pw-cover, .pw-edition .pw-cover:hover {aspect-ratio:2.32;padding:5cqw}
+  .pw-cover .pw-heading {font-size:6.3cqw;letter-spacing:.02em}
+  .pw-long .pw-heading {font-size:4.68cqw;line-height:1.45;letter-spacing:0}
+  .pw-week .pw-heading {font-size:4.72cqw;letter-spacing:.01em}
+  .pw-quest .pw-heading {font-size:4.48cqw}
+  .pw-cover time,.pw-cover .pw-kicker {font-size:clamp(10px,2.7cqw,13px)}
+  .pw-cover .pw-kicker {gap:1.9cqw;letter-spacing:.08em}
+  .pw-visual {width:65%;right:-5%;background-size:100% auto}
+  .pw-cover::before {background:linear-gradient(90deg,var(--paper) 41%,transparent 69%)}
+  :is(.pw-year,.pw-sunset,.pw-desk) .pw-cover::before {background:linear-gradient(90deg,var(--paper) 26%,transparent 88%)}
+  :is(.pw-year,.pw-sunset,.pw-desk) .pw-visual {right:0}
+}
+@media(max-width:640px){
+  .pw-summary {padding:1rem 1.2rem;gap:.8rem}
+  .pw-article.pw-edition {border-radius:13px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .pw-list .pw-visual {transition:transform .65s ease}
+  .pw-list .pw-cover:hover .pw-visual {transform:scale(1.04)}
+}
+
+
+/* Keep the theme's global span colors off both lines of an editorial headline. */
+#articles {scroll-margin-top:86px}
+.pw-edition .pw-cover .pw-heading, .pw-edition .pw-cover .pw-heading span {color:var(--type)}
+.pw-edition .pw-cover .pw-kicker i {background:var(--mark)}
+.pw-edition .pw-cover .pw-kicker {color:var(--mark)}
+.pw-edition .pw-cover time {color:var(--type)}
+.pw-summary {padding-bottom:1.25rem}
+.pw-desk+.pw-summary .home-article-content {display:none}
+.pw-quest .pw-cover::before {background:linear-gradient(90deg,var(--paper) 40%,transparent 66%)}
+.pw-desk .pw-cover::before {background:linear-gradient(90deg,var(--paper) 30%,transparent 73%)}
+@container (max-width:620px){
+  .pw-quest .pw-cover::before {background:linear-gradient(90deg,var(--paper) 46%,transparent 72%)}
+  .pw-desk .pw-cover::before {background:linear-gradient(90deg,var(--paper) 32%,transparent 88%)}
+  .pw-fermi .pw-visual {width:56%;right:-2%}
+  .pw-week .pw-visual {width:63%;right:-8%}
+  .pw-week .pw-cover::before {background:linear-gradient(90deg,var(--paper) 52%,transparent 64%)}
+  .pw-atlas .pw-visual {right:-3%}
+}
+@media(max-width:640px) {
+  #articles .pw-summary .home-article-meta-info .home-article-category {display:inline}
+  .pw-summary {padding-bottom:.95rem}
+}
+

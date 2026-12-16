@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 530 376" fill="none">
+<defs><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#b9d4ef" opacity=".33"/></pattern>
+<linearGradient id="blue"><stop stop-color="#203751"/><stop offset="1" stop-color="#345973"/></linearGradient></defs>
+<rect y="-84" width="530" height="376" fill="url(#blue)"/><rect y="-84" width="530" height="376" fill="url(#dot)"/>
+<g stroke="#6fb0ce" opacity=".4" stroke-width="1.5" stroke-dasharray="4 4"><path d="M140 -53V50H228M186 200V80H549M414 290V125H554"/></g>
+<g transform="translate(150 31) rotate(-4 140 76)">
+<rect x="32" y="-10" width="262" height="148" rx="12" fill="#477695" stroke="#8bb5cc" transform="rotate(10 280 40)"/>
+<rect x="15" y="2" width="267" height="149" rx="11" fill="#356784" stroke="#b0cbdc" transform="rotate(5 280 40)"/>
+<rect width="267" height="151" rx="11" fill="#112539" stroke="#7bafc6" stroke-width="1.6"/>
+<path d="M0 28H267" stroke="#577b8e"/>
+<circle cx="18" cy="14" r="4.5" fill="#fa9984"/><circle cx="33" cy="14" r="4.5" fill="#ffc575"/><circle cx="48" cy="14" r="4.5" fill="#71d9bd"/>
+<g font-family="Consolas,monospace" font-size="18" fill="#e6f0f5">
+<text x="20" y="60"><tspan fill="#78e3c0">~ $ </tspan>hexo init</text><text x="20" y="91"><tspan fill="#78e3c0">~ $ </tspan>hexo generate</text><text x="20" y="122"><tspan fill="#78e3c0">~ $ </tspan>hexo server</text></g>
+<rect x="188" y="108" width="9" height="17" fill="#ffc489"/>
+</g>
+<g transform="translate(428 139)">
+<path d="M0 -39L34 -20V19L0 39L-34 19V-20Z" fill="#fcac6a" stroke="#142b44" stroke-width="4"/>
+<path d="M-10 -9L-20 1L-10 11M10 -9L20 1L10 11M5 -15L-5 15" stroke="#293d55" stroke-width="4" stroke-linejoin="round"/>
+</g>
+</svg>

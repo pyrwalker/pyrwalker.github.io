@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -84 530 376" aria-hidden="true">
+<defs>
+<pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#88dbcf" stroke-opacity=".18" stroke-width=".75" fill="none"/></pattern>
+<linearGradient id="wash" x2="1" y2=".3"><stop stop-color="#0d3037"/><stop offset="1" stop-color="#174c4e"/></linearGradient>
+<path id="wave" d="M-45 0H65C105 0 110 -4 125 -31S153 -53 168 -12S194 40 211 5S236 -24 250 -2S276 12 290 0S315 -3 330 0S351 0 385 0H550"/>
+</defs>
+<rect y="-120" width="530" height="448" fill="url(#wash)"/><rect y="-120" width="530" height="448" fill="url(#grid)"/>
+<g fill="none" stroke="#c4e7db" stroke-opacity=".39"><path d="M30 67H503m-5 -3 5 3 -5 3M30 157H503m-5 -3 5 3 -5 3"/><path stroke-dasharray="3 4" d="M144 22V104M215 104V113"/></g>
+<g fill="none" stroke-width="2.1"><use href="#wave" transform="translate(0 67)" stroke="#91e9d8"/><use href="#wave" transform="translate(71 157)" stroke="#fbc47d"/></g>
+<path d="M145 104H215m-6 -4 6 4 -6 4m-58 -8 -6 4 6 4" stroke="#d4d8c9" fill="none"/>
+<g font-family="Georgia" font-size="16" font-style="italic" fill="#91e9d8"><text x="397" y="54">x(t)</text><text x="397" y="144" fill="#fbc47d">x(t − τ)</text><text x="176" y="97" fill="#f0e9ce">τ</text></g>
+</svg>

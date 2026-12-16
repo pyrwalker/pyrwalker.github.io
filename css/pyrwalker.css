@@ -24,3 +24,119 @@ body #swup .home-banner-container .content .description {
   }
 }
 
+
+/* Only post prose, including posts loaded through Swup. */
+.article-content.markdown-body {
+  --ink: #303c48;
+  --title: #192f46;
+  --accent: #086665;
+  --link: #225e9a;
+  --highlight: #ffe4a4;
+  --line: #dbe4e9;
+  --note: #f4f7f8;
+  box-sizing: border-box;
+  max-width: 46em;
+  margin-inline: auto;
+  font-size: clamp(1.06rem, .935rem + .18vw, 1.1rem);
+  line-height: 1.92;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+html.dark .article-content.markdown-body {
+  --ink: #d8dfe6;
+  --title: #f2f5f8;
+  --accent: #83d8cc;
+  --link: #91caff;
+  --highlight: #755322;
+  --line: #414c56;
+  --note: #29323a;
+}
+.pw-week ~ .article-content.markdown-body { --accent: #295d89 }
+html.dark .pw-week ~ .article-content.markdown-body { --accent: #9dcef9 }
+:is(.pw-year,.pw-sunset,.pw-atlas) ~ .article-content.markdown-body { --accent: #964422 }
+html.dark :is(.pw-year,.pw-sunset,.pw-atlas) ~ .article-content.markdown-body { --accent: #ffb58d }
+
+.article-content.markdown-body :is(p,ul,ol,li):not(.not-markdown) {
+  color: var(--ink);
+  line-height: inherit;
+}
+.article-content.markdown-body p:not(.not-markdown) { margin: 0 0 1em }
+.article-content.markdown-body :is(ul,ol):not(.not-markdown) > li {
+  margin-inline-start: 1.42em;
+  padding-inline-start: .18em;
+}
+.article-content.markdown-body li + li { margin-top: .48em }
+.article-content.markdown-body li::marker { color: var(--accent); font-weight: 600 }
+.article-content.markdown-body li :is(p,ul,ol):not(.not-markdown) { margin-block: .28em }
+.article-content.markdown-body li > p:first-child { margin-top: 0 }
+.article-content.markdown-body :is(h2,h3,h4,h5,h6):not(.not-markdown) {
+  margin: 1.85em 0 .65em;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: var(--title);
+  scroll-margin-top: 5rem;
+  text-wrap: balance;
+}
+.article-content.markdown-body h2:not(.not-markdown) {
+  font-size: 1.55em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .35em;
+}
+.article-content.markdown-body h3:not(.not-markdown) { font-size: 1.32em }
+.article-content.markdown-body h4:not(.not-markdown) { font-size: 1.18em; color: var(--accent) }
+.article-content.markdown-body :is(h5,h6):not(.not-markdown) { font-size: 1em; margin: 1.3em 0 .38em }
+.article-content.markdown-body > :is(h2,h3,h4):first-child { margin-top: .4em }
+.article-content.markdown-body strong:not(.not-markdown) { font-weight: 700; color: var(--accent) }
+.article-content.markdown-body mark {
+  background: linear-gradient(transparent 60%,var(--highlight) 60% 94%,transparent 94%);
+  color: var(--title);
+  font-weight: 700;
+}
+.article-content.markdown-body a[href]:not(.headerlink,.not-markdown) {
+  color: var(--link);
+  text-decoration-color: currentColor;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.article-content.markdown-body a[href]:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+.article-content.markdown-body blockquote:not(.not-markdown) {
+  border-left: 3px solid var(--accent);
+  background: var(--note);
+  border-radius: 0 6px 6px 0;
+  padding: .72em 1em;
+  margin: 1.7em 0 1.15em;
+}
+.article-content.markdown-body blockquote:not(.not-markdown) p {
+  padding: 0;
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.article-content.markdown-body blockquote + h2:not(.not-markdown) { margin-top: .65em }
+.article-content.markdown-body .legacy-math { color: inherit }
+.article-content.markdown-body .formula-block { margin: .6em auto; max-width: 100% }
+.pw-week ~ .article-content.markdown-body h3:not(.not-markdown) {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  border-top: 1px solid var(--line);
+  padding-top: 1.05em;
+  margin-top: 1.3em;
+}
+.pw-week ~ .article-content.markdown-body h3:first-child { border: 0; padding: 0; margin-top: .3em }
+.pw-week ~ .article-content.markdown-body p:has(> strong:only-child) { margin-bottom: .35em }
+.pw-atlas ~ .article-content.markdown-body li > p:first-child > a:first-child { font-weight: 700 }
+@media (max-width: 640px) {
+  .article-content.markdown-body {
+    font-size: 1.12rem;
+    line-height: 1.84;
+    padding-inline-end: 1.4rem;
+  }
+  body:has(.article-content.markdown-body) .right-side-tools-container { right: 0 }
+  body:has(.article-content.markdown-body) .side-tools-container .right-bottom-tools {
+    width: 34px;
+    border-radius: 10px 0 0 10px;
+  }
+  .article-content.markdown-body h2:not(.not-markdown) { font-size: 1.36em }
+  .article-content.markdown-body h3:not(.not-markdown) { font-size: 1.22em }
+}
